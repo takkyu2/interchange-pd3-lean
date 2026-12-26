@@ -1,0 +1,165 @@
+{
+  "version": "v0.4",
+  "project": {
+    "name": "Poisson–Dirichlet Cycles and Coupled Brownian Winding in Three-Dimensional Random Interchange",
+    "description": "Consider the unweighted nearest-neighbor random interchange process (random stirring) starting from the identity permutation on the three-dimensional cubic torus (ℤ / Lℤ)³ of integer side length L = n + 3 (n ∈ ℕ) and volume V = L³, where every undirected nearest-neighbor bond carries an independent rate-one Poisson clock exchanging its endpoints and every cycle has weight one. At a fixed real time s > 0, freeze both the realized permutation and the full chronological clock record over [0, s], and iterate that single frozen history to traverse each cycle (including signed unit steps across periodic seams). On the infinite lattice ℤ³, the coupled torus permutations stabilize coordinatewise almost surely to a measurable bijection π_s, with infinite-cycle density θ = ℙ(∀ k ≥ 1, π_s^k(0) ≠ 0). Order the torus cycles by decreasing cardinality (breaking ties by a fixed injective code and padding missing ranks with zero length and zero path), choose an independent uniform starting vertex on each cycle conditional on the clocks, and rescale the linearly interpolated lifted orbit of the i-th largest cycle (length j_i, zero-based index i) from an independent uniform root to X_{L,i}(u) = S_i(u j_i) / √V on [0, 1] in the uniform topology (where S_i linearly interpolates the lifted one-period displacement steps). Writing D_C ∈ ℤ³ for the total lifted displacement around cycle C and Φ_L = ∑_C D_{C,0}² / V for the first-axis winding energy summed over all cycles, we prove (in the single comparison target Interchange3D.ranked_paths_and_winding) that there exists a finite threshold s₀ > 0 such that for every fixed real time s ≥ s₀ there is a unique physical diffusivity coefficient K > 0 satisfying all of the following along all integer side lengths L = n + 3 → ∞: (1) θ > 0, and conditioned on the origin lying in an infinite cycle on ℤ³, every finite-period coordinate displacement has zero mean and finite moments of all natural orders, while the covariance matrix of the displacement after k frozen periods divided by k converges to κ I₃ for a positive constant κ > 0 with K = θ κ; (2) for every fixed k ∈ ℕ, the ranked cycle-volume fractions (j_i / V)_{i < k}, uniformly rooted continuous 3D paths (X_{L,i})_{i < k}, and total winding energy Φ_L converge jointly in distribution to ((θ p_i, X_i)_{i < k}, ∑_{i ≥ 0} X_{i,0}(1)²), where p is the decreasing Poisson–Dirichlet PD(1) sequence obtained by ranking independent uniform stick-breaking pieces and the limit paths X_i(u) = √K (W(o_i + p_i u) - W(o_i)) are the increments of a single independent standard 3D Brownian bridge W(t) = B(t) - t B(1) on [0, 1] sliced into the PD(1) intervals [o_i, o_i + p_i]; (3) the regular conditional distribution of the full path sequence X given p is almost surely a centered Gaussian process with covariance K (1_{i=j} p_i min(u, v) - p_i p_j u v) I₃ and almost-sure endpoint cancellation ∑_{i ≥ 0} X_i(1) = 0, and further conditioning on both p and all endpoints makes the detrended residuals X_i(u) - u X_i(1) independent centered 3D Brownian bridges of covariance K p_i (min(u, v) - u v) I₃ vanishing at u = 0, 1; (4) Φ_L converges weakly to ∑_{i ≥ 0} X_{i,0}(1)² with E[Φ_L] → K/2, Var(Φ_L) → 7 K²/24 (universal fluctuation ratio 7/6), square uniform integrability of Φ_L², and vanishing iterated mean-square rank tail E[(Φ_L - ∑_{i < k} X_{L,i,0}(1)²)²] → 0 as L → ∞ then k → ∞; (5) two independent uniform torus vertices sampled with replacement belong to the same cycle with probability tending to θ²/2, the unrounded moving scale N_m = L² + E[∑_{|C| > L²} |C|] satisfies N_m / V → θ with vanishing mesoscopic mass in (k, L²] as L → ∞ then k → ∞, and for every fixed 0 < a < b < 1 the expected winding energy in the closed window a ≤ |C| / N_m ≤ b converges to K[(b - a) - (b² - a²)/2] (density K(1 - x), matching twice E[Φ_L] times the same factor); and (6) for every deterministic subvolume length cutoff M(L) = o(V), letting A_L = ∑_{|C| ≤ M(L)} D_{C,0}² / V, the expectations of A_L, A_L², A_L Φ_L, ∑_{|C| ≤ M(L)} D_{C,0}⁴ / V², and Φ_L² - (Φ_L - A_L)² all converge to zero (vanishing through second order in energy, fourth order in winding displacement). Adapting the 87 clock-construction and macroscopic-cycle-existence modules (Toth34/ and Upstream.lean) from the companion formalization interchange-3d4d-lean, this project proves all ranked-cycle, path, winding, diffusivity, conditional-bridge, and subvolume-cutoff results from first principles across 1,175 new PD3/ modules in Lean 4.36.0 using only Lean's three standard axioms, locally verified by Lean's default kernel, Lake Comparator, con-ron in verified mode, and leanchecker --fresh.",
+    "authors": [
+      {
+        "name": "Kou Misaki",
+        "github": "takkyu2",
+        "orcid": "0009-0002-7439-7066"
+      }
+    ],
+    "responsible_maintainers": [
+      "Kou Misaki"
+    ],
+    "license": "Apache-2.0"
+  },
+  "repository": {
+    "role": "substantive-development"
+  },
+  "sources": [
+    {
+      "title": "Infinite and Macroscopic Cycles in Random Interchange in Dimensions Three and Four (Lean 4 Formalization)",
+      "authors": [
+        {
+          "name": "Kou Misaki",
+          "github": "takkyu2",
+          "orcid": "0009-0002-7439-7066"
+        }
+      ],
+      "type": "other",
+      "relationship": "adapts",
+      "id": "https://doi.org/10.5281/zenodo.25551595",
+      "location": "Zenodo DOI 10.5281/zenodo.25551595; Hexagon 2612.06500v1; GitHub takkyu2/interchange-3d4d-lean, commit 5d1555d90b27f211e54e1e42fbe9199107dd509f (2026)",
+      "note": "Companion Apache-2.0 Lean 4.36.0 formalization establishing infinite-volume clock construction and strictly positive infinite-cycle probability and macroscopic pair mass in dimensions three and four. Adapted unchanged here are the 87 Toth34/ modules and Upstream.lean, supplying Construction 3 s, theta 3 s > 0, and the baseline discrete-circuit pin infrastructure. All new mathematical results in Interchange3D.ranked_paths_and_winding are proved from first principles in the 1,175 new PD3/ modules, Specification.lean, Challenge.lean, and Solution.lean: (1) mass identification (Nm / V -> theta, pairProb -> theta^2 / 2, NoMiddle) and finite-rank PD(1) convergence via marked-cycle switching and Ewens power-sum matching; (2) uniform-topology path convergence to conditionally Gaussian paths with negative cross-covariance, endpoint cancellation, and conditionally independent 3D Brownian bridges given masses and endpoints (via Stein permutation Gaussian approximation, single-cycle Gram detection, root rearrangement, and maximal stopping inequalities); (3) total winding energy Phi_L convergence with mean K/2, variance 7 K^2 / 24, square uniform integrability, rank-tail vanishing, fixed-width interior window limits, and fourth-order negligibility of every subvolume cutoff M(L) = o(V); and (4) identification and uniqueness of the positive physical diffusivity K = theta * kappa across all three spatial axes via unmarked-current dyadic band decay, local harmonic corrector comparisons across volumes and pin densities, unmarked-cycle mixed-moment upper bounds, two-stage coarse/fine pin lower bounds, and axis/diagonal pin-energy mean-square concentration."
+    },
+    {
+      "title": "Improved lower bound on the thermodynamic pressure of the spin 1/2 Heisenberg ferromagnet",
+      "authors": [
+        "Bálint Tóth"
+      ],
+      "type": "paper",
+      "relationship": "background",
+      "id": "https://doi.org/10.1007/BF00739568",
+      "location": "Letters in Mathematical Physics 28 (1993), 75–84",
+      "note": "Introduces the random-stirring representation for the quantum spin-1/2 Heisenberg ferromagnet. No theorem from this paper is assumed."
+    },
+    {
+      "title": "Split-and-Merge in Stationary Random Stirring on Lattice Torus",
+      "authors": [
+        "Dmitry Ioffe",
+        "Bálint Tóth"
+      ],
+      "type": "paper",
+      "relationship": "background",
+      "id": "https://doi.org/10.1007/s10955-020-02487-2",
+      "location": "Journal of Statistical Physics 180 (2020), 630–653, Section 1.6",
+      "note": "Context for identity-start versus stationary random stirring on periodic tori and Poisson–Dirichlet cycle-length conjectures in dimensions at least three. No result from this paper is assumed."
+    },
+    {
+      "title": "Compositions of random transpositions",
+      "authors": [
+        "Oded Schramm"
+      ],
+      "type": "paper",
+      "relationship": "background",
+      "id": "https://doi.org/10.1007/BF02785366",
+      "location": "Israel Journal of Mathematics 147 (2005), 221–243",
+      "note": "Establishes PD(1) scaling of largest cycle lengths for random transpositions on the complete graph. No theorem from this paper is assumed."
+    },
+    {
+      "title": "A numerical study of the 3D random interchange and random loop models",
+      "authors": [
+        "Alessandro Barp",
+        "Edoardo Gabriele Barp",
+        "François-Xavier Briol",
+        "Daniel Ueltschi"
+      ],
+      "type": "paper",
+      "relationship": "background",
+      "id": "https://doi.org/10.1088/1751-8113/48/34/345002",
+      "location": "Journal of Physics A: Mathematical and Theoretical 48 (2015), 345002 (arXiv:1505.00983v2)",
+      "note": "Numerical background on long cycles and Poisson–Dirichlet statistics in three-dimensional random interchange. No numerical estimate enters any proof."
+    },
+    {
+      "title": "Absence of Infinite and Macroscopic Cycles in Random Interchange on the Square Lattice",
+      "authors": [
+        "Kou Misaki"
+      ],
+      "type": "paper",
+      "relationship": "background",
+      "id": "https://hexagonmath.org/2612.06176v2",
+      "location": "Hexagon 2612.06176v2 (2026)",
+      "note": "Companion two-dimensional result under the same unit-rate normalization establishing the absence of infinite and macroscopic cycles on the square lattice."
+    }
+  ],
+  "related_formalizations": [
+    {
+      "id": "https://github.com/takkyu2/interchange-3d4d-lean/tree/5d1555d90b27f211e54e1e42fbe9199107dd509f",
+      "relationship": "builds-on",
+      "note": "The 87 Toth34/ modules and Upstream.lean are included byte for byte under Apache-2.0 (verified by docs/upstream.sha256). They supply the clock construction and earlier macroscopic-cycle lower bounds. All ranked-cycle, continuous-path, winding-energy, diffusivity, conditional-bridge, and short-cycle theorems are proved in the 1,175 new PD3/ modules."
+    },
+    {
+      "id": "https://github.com/takkyu2/square-interchange-lean/tree/fa79b21d60c40fdb39bb2cdc9e3cd5138e1dccad",
+      "relationship": "adapts",
+      "note": "Several clock-layer and finite-probability modules inherited through Toth34/ were adapted by interchange-3d4d-lean from this two-dimensional formalization. All in-file adaptation notices are preserved."
+    }
+  ],
+  "classification": {
+    "arxiv": [
+      "math.PR",
+      "math-ph"
+    ],
+    "msc2020": [
+      "60K35",
+      "82C22"
+    ]
+  },
+  "automation": {
+    "methods": [
+      {
+        "method": "agent",
+        "framework": "OpenAI Codex",
+        "tool_setup": "OpenAI Codex with Lean 4.36.0 and Mathlib v4.36.0. The agent designed and implemented the formal proofs, independent Challenge statement and transfer proofs, and verification scripts.",
+        "prompting_notes": "The author supplied the mathematical problem, target observables, convergence and diffusivity specifications, and verification constraints (zero sorryAx in proofs, standard three axioms only, and dual-kernel comparison via Lean and con-ron)."
+      }
+    ]
+  },
+  "status": {
+    "scope": "The single comparison target Interchange3D.ranked_paths_and_winding and the complete Solution proof closure (1,265 modules across Solution.lean, Specification.lean, Upstream.lean, 1,175 PD3/ modules, and 87 Toth34/ modules) are proved with zero unfinished proofs. Only the separate Challenge.lean declaration at line 611 contains the single intentional sorry placeholder; no proof module imports Challenge.lean.",
+    "sorry_count": 0,
+    "sorry_in_definitions": 0,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "main_results": [
+      {
+        "declaration": "Interchange3D.ranked_paths_and_winding",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      }
+    ]
+  },
+  "fidelity": {
+    "divergences": "Torus side lengths are indexed by n : ℕ representing physical side L = n + 3 ≥ 3 (centered coordinate box [lo n, hi n]³), so limits as n → ∞ run over all integers L ≥ 3. Rank indices i : ℕ and spatial axis indices d : Fin 3 are zero-based. Totalization conventions in Lean definitions: (1) rate s uses (s / pieces s).toNNReal (truncating nonpositive s to 0), whereas the theorem quantifies strictly over s ≥ s₀ > 0; (2) chronological ring tie-breaking uses a deterministic lexicographic key on (time, base site, axis, ring index), which is a null event under the continuous uniform product law; (3) lattice s ω x defaults to x on the null set where torus iterates fail to stabilize, while Construction proves almost-sure bijectivity and coordinatewise finite-iterate stabilization; (4) cycle rank ties are broken by Encodable.encode on finite site sets, and ranks i ≥ #(loops s n ω) are padded with the empty set (giving zero length, zero path, and a uniform dummy root distribution pick that does not affect the zero path); (5) descending w i sums positive pieces with exactly i strictly larger predecessors (breaking ties by smaller stick index) and defaults to 0 if fewer than i + 1 exist, while LimitLaw proves almost-sure nonnegativity, antitonicity, and summability to 1; (6) smooth w uses ContinuousMap.mkD (dyadicLimit w) 0 with left dyadic indices clipped at 0 for negative times (defaulting to the zero map off a full-measure set), while LimitLaw proves wiener is a probability measure with the stated Gaussian process law; (7) meanInfinite and varInfinite divide by theta 3 s and varInfinite s k / k uses Lean's 0 / 0 = 0 at k = 0, both irrelevant because Physical proves theta 3 s > 0 and limits are taken as k → ∞; (8) targetFinite supplies an IsFiniteMeasure instance solely to state condDistrib, while IsProbabilityMeasure target is proved inside LimitLaw; (9) window sums over the closed interval [a, b] normalized by the strictly positive unrounded scale Nm s n ≥ 9, and conditional root expectations are written directly as finite weighted sums over Fin k → Point 3 n (proved equal to the abstract measure formulation in Solution.lean). Mathematical scope and non-claims: the threshold s₀ > 0 is existential and non-optimized (no sharp critical time s_c is claimed); weak convergence holds for every fixed finite number of ranks k jointly with the full winding energy Φ_L, accompanied by WindingTail, SquareUI, NoMiddle, and SmallCycles.Negligible, without claiming ℓ¹ convergence of the entire finite-volume cycle-fraction vector (microscopic mass 1 - θ can remain on finite cycles); no convergence of arbitrary higher mixed path moments at fixed times, no uniform polynomial error rate in WindowLimit, and no signed two-cycle window formula are claimed."
+  },
+  "review": {
+    "status": "self-assessed",
+    "notes": "Verified locally on Linux x86-64 (2026-12-26 UTC) from a clean extracted package using Lean 4.36.0, Lake Comparator, con-ron --jobs=2 --verified (accepting 76,412 declarations), advisory nanoda (4 threads, accepted), leanchecker --fresh Solution, Verso Challenge rendering/sanitization, and the pinned PalomarSubmission static preflight checks (commit e6254aed82dfc3bace3b4a7109c2c29a1cca56e8). Subsequently, 12 internal docstrings in Specification.lean, Solution.lean, and 10 PD3/ modules were polished strictly within comments (leaving Challenge.lean, PD3/PalomarStatement.lean, Upstream.lean, all 87 Toth34/ modules, scripts/PalomarCheck.lean, and the comment-stripped Lean source of all 1,267 files byte-for-byte unchanged). These checks constitute a local self-assessment rather than independent peer review; see docs/Verification.md for complete logs and fingerprints."
+  },
+  "alignment": {
+    "targets": [
+      "Interchange3D.ranked_paths_and_winding"
+    ]
+  }
+}

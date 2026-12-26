@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "If you use this Lean 4 formalization, please cite it using these metadata."
+title: "Poisson–Dirichlet Cycles and Coupled Brownian Winding in Three-Dimensional Random Interchange (Lean 4 Formalization)"
+type: software
+authors:
+  - family-names: Misaki
+    given-names: Kou
+    affiliation: "Sakana AI"
+    orcid: "https://orcid.org/0009-0002-7439-7066"
+repository-code: "https://github.com/takkyu2/interchange-pd3-lean"
+license: Apache-2.0
+keywords:
+  - Lean 4
+  - Mathlib
+  - formal verification
+  - random interchange process
+  - random stirring
+  - Poisson-Dirichlet distribution
+  - Brownian bridge
+  - Gaussian process
+  - cycle winding
+  - diffusion constant
+  - three-dimensional lattice

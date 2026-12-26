@@ -1,0 +1,32 @@
+name = "interchange_pd3"
+version = "0.1.0"
+keywords = ["math"]
+defaultTargets = ["Solution"]
+weakLeanArgs = ["-j1"]
+
+[leanOptions]
+pp.unicode.fun = true
+autoImplicit = false
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.36.0"
+
+[[lean_lib]]
+name = "Toth34"
+
+[[lean_lib]]
+name = "Upstream"
+
+[[lean_lib]]
+name = "PD3"
+
+[[lean_lib]]
+name = "Specification"
+
+[[lean_lib]]
+name = "Solution"
+
+[[lean_lib]]
+name = "Challenge"

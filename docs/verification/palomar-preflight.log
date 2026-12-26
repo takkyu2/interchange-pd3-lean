@@ -1,0 +1,16 @@
+Python 3.11.18 PyYAML 6.0.3
+PalomarSubmission e6254aed82dfc3bace3b4a7109c2c29a1cca56e8
+Archive, extracted and development files match 1279 files 5174221 bytes
+091c31e72967c06ec6957512d45b7172357648a0bcf5758daa795c6412b698c0 interchange-pd3-palomar.tar.gz
+Toolchain v4.36.0
+Metadata v0.4 source-based
+Comparator {"challenge_module": "Challenge", "solution_module": "Solution", "theorem_names": ["Interchange3D.ranked_paths_and_winding"], "permitted_axioms": ["propext", "Classical.choice", "Quot.sound"]} roots 34
+Licence matches Apache-2.0 by SHA-256 cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30
+Manifest packages 9
+Mathlib dependency pins match its own manifest
+Challenge bytes 31145 lines 621
+Source check {'schema_version': 1, 'module_required': True, 'maximum_lines': 10000, 'files_checked': 1267}
+Explicit Challenge imports 29 Mathlib modules
+Lean parsed 1267 module headers. No proof module imports Challenge.
+Local Palomar input checks passed.
+Same archive rebuilt with Python 3.11.18 and compared byte by byte with the input of the clean build.

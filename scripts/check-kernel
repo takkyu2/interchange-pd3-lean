@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+# Optional kernel replay after a successful scripts/verify.
+set -euo pipefail
+cd "$(dirname "$0")/.."
+mkdir -p .lake/tmp
+export TMPDIR="$PWD/.lake/tmp"
+export LEAN_NUM_THREADS="${LEAN_NUM_THREADS:-4}"
+lean --version
+checker="$(lean --print-prefix)/bin/leanchecker"
+echo 'Replaying Solution and its imports in an empty Lean kernel environment.'
+lake env "$checker" -v --fresh Solution
+echo 'leanchecker --fresh Solution succeeded.'

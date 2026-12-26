@@ -1,0 +1,12 @@
+Source comparison against the extracted package.
+Identical source trees.
+Sat Dec 26 17:06:47 UTC 2026
+ba2dc2ac0625e548860ab812dc160f314e57ee6e7001c6377947d45a16a0a6e2  Solution.lean
+4c127d5dab7aa7c349f8e5d991c7d2a5029def6b6bf5ba0c5239b562d1a2df18  PD3/PalomarStatement.lean
+lean9-run bulk acquired after 0.0s
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Replaying Solution and its imports in an empty Lean kernel environment.
+replaying Solution with --fresh
+leanchecker --fresh Solution succeeded.
+leanchecker elapsed_seconds=414.95 peak_RSS_KiB=4551344 exit=0
+Sat Dec 26 17:13:42 UTC 2026

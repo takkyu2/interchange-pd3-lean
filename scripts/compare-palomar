@@ -1,0 +1,72 @@
+#!/usr/bin/env bash
+# Local replay of the one Palomar comparison. Run in a trusted checkout on Linux x86_64.
+set -euo pipefail
+cd "$(dirname "$0")/.."
+export LEAN_NUM_THREADS="${LEAN_NUM_THREADS:-4}" LEAN_ABORT_ON_PANIC=1
+mkdir -p .lake/tmp
+out=$(mktemp -d "$PWD/.lake/tmp/palomar.XXXXXXXX")
+export TMPDIR="$out"
+prefix=$(lean --print-prefix)
+check="${CON_RON_BIN:-$(command -v con-ron || true)}"
+expected=ef7244959fe53aa85dfab5ce08ae0d53c3830f24258871620c8c10957287d5de
+if [[ ! -x "$check" ]] || [[ "$(sha256sum "$check" | cut -d' ' -f1)" != "$expected" ]]; then
+  echo "Set CON_RON_BIN to the pinned Lean v4.37.0-rc2 Linux x86_64 con-ron. See README.md." >&2
+  exit 1
+fi
+export COMPARATOR_BWRAP="${COMPARATOR_BWRAP:-$(command -v bwrap)}"
+test -x "$COMPARATOR_BWRAP"
+test "$(cat lean-toolchain)" = leanprover/lean4:v4.36.0
+test "$(cat .lake/packages/mathlib/lean-toolchain)" = "$(cat lean-toolchain)"
+test -x "$prefix/bin/leanexport"
+test -x /usr/bin/time
+date -u
+lean --version
+lake --version
+"$COMPARATOR_BWRAP" --version
+printf 'Verified con-ron SHA-256 %s\n' "$expected"
+sha256sum Challenge.lean PD3/PalomarStatement.lean Specification.lean Solution.lean comparator.json formalization.yaml
+sha256sum --quiet --check docs/upstream.sha256
+python3 - <<'PY'
+import json, pathlib, subprocess
+for p in json.load(open("lake-manifest.json"))["packages"]:
+    dep = pathlib.Path(".lake/packages") / p["name"]
+    actual = subprocess.check_output(["git", "-C", str(dep), "rev-parse", "HEAD"], text=True).strip()
+    if actual != p["rev"]:
+        raise SystemExit(f"Unexpected revision at {dep}")
+    print(p["name"], actual)
+PY
+# This list follows PalomarSubmission e6254aed8, including the Lean 4.36.0
+# primitive names. Both sides use precisely the same ordered export roots.
+python3 - "$out/targets" <<'PY'
+from pathlib import Path
+import json, sys
+cfg = json.loads(Path("comparator.json").read_text())
+expected = dict(challenge_module="Challenge", solution_module="Solution",
+                theorem_names=["Interchange3D.ranked_paths_and_winding"],
+                permitted_axioms=["propext", "Classical.choice", "Quot.sound"])
+if cfg != expected:
+    raise SystemExit("Comparator configuration changed. Check the export list.")
+roots = ["Quot", "Quot.mk", "Quot.lift", "Quot.ind"] + cfg["theorem_names"] + cfg["permitted_axioms"]
+roots += """Nat.add Nat.sub Nat.mul Nat.pow Nat.gcd Nat.div Nat.mod Nat.beq Nat.ble
+Nat.land Nat.lor Nat.xor Nat.shiftLeft Nat.shiftRight String.ofList Char.ofNat List
+eagerReduce Nat String String.mk Char optParam autoParam semiOutParam outParam""".split()
+Path(sys.argv[1]).write_text("".join(n + "\n" for n in roots))
+PY
+mapfile -t roots < "$out/targets"
+timed() {
+  local phase=$1
+  shift
+  /usr/bin/time -f "$phase elapsed_seconds=%e peak_RSS_KiB=%M exit=%x" "$@"
+}
+timed build lake build Challenge Solution
+timed consumer lake env lean -j1 -DautoImplicit=false scripts/PalomarCheck.lean
+for m in Challenge Solution; do
+  timed "$m-export" lake env "$prefix/bin/leanexport" "$m" -- "${roots[@]}" > "$out/$m.ndjson"
+  printf '%s export bytes ' "$m"
+  wc -c < "$out/$m.ndjson"
+done
+timed comparator "$prefix/bin/lake" comparator --config comparator.json \
+  --challenge-from-export "$out/Challenge.ndjson" --solution-from-export "$out/Solution.ndjson"
+timed con-ron "$check" --jobs=2 --verified "$out/Solution.ndjson"
+echo "Accepted by Lean Comparator and con-ron."
+date -u

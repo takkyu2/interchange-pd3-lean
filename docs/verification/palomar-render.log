@@ -1,0 +1,49 @@
+Renderer tool build (summary)
+✔ [376/376] Built «verso-html»:exe (589ms)
+Build completed successfully (376 jobs).
+Verso tools elapsed=47.76 peak_kib=1239196 status=0
+Sat Dec 26 16:47:17 UTC 2026
+lean9-run bulk acquired after 0.0s
+Sat Dec 26 16:55:09 UTC 2026
+warning: manifest out of date: git url of dependency 'mathlib' changed; use `lake update mathlib` to update it
+warning: manifest out of date: git revision of dependency 'mathlib' changed; use `lake update mathlib` to update it
+⚠ [7040/7042] Built Challenge (1.5s)
+warning: Challenge.lean:611:8: declaration uses `sorry`
+✔ [7041/7042] Built PalomarChallengeRender/Challenge:literate (2.2s)
+Build completed successfully (7042 jobs).
+literate elapsed=4.96 peak_kib=1710620 status=0
+warning: manifest out of date: git url of dependency 'mathlib' changed; use `lake update mathlib` to update it
+warning: manifest out of date: git revision of dependency 'mathlib' changed; use `lake update mathlib` to update it
+audit elapsed=3.77 peak_kib=6183472 status=0
+-rw-rw-r-- 1 kou kou 1205 Dec 26 16:55 audit.json
+warning: manifest out of date: git url of dependency 'mathlib' changed; use `lake update mathlib` to update it
+warning: manifest out of date: git revision of dependency 'mathlib' changed; use `lake update mathlib` to update it
+html elapsed=0.70 peak_kib=872116 status=0
+33391 bytes raw/search/index.html
+964856 bytes raw/Challenge/index.html
+Sat Dec 26 16:55:18 UTC 2026
+policy=e6254aed82dfc3bace3b4a7109c2c29a1cca56e8
+verso=6674cf83c82a2c260bf5827d44e58f26568f7cbe
+dfa176e5cad715522248f7e97258f29cf952130cddb8fefe60273aa89c48afb6  Challenge.lean
+[{"declaration":"theorem Interchange3D.ranked_paths_and_winding :\n  Exists fun s₀ =>\n    And (LT.lt 0 s₀)\n      (∀ (s : Real),\n        LE.le s₀ s →\n          Exists fun K =>\n            And (Interchange3D.Conclusions s K)\n              (And (∀ (K' : Real), Interchange3D.Physical s K' → Eq K' K)\n                (And (Interchange3D.Ranked s)\n                  (And (Interchange3D.RankedEnds s K)\n                    (And (Interchange3D.NoMiddle s)\n                      (And (Interchange3D.FiniteWindow s)\n                        (And (Interchange3D.Together.Simultaneous s K)\n                          (And (Interchange3D.Together.GivenLaw (Interchange3D.theta 3 s) K)\n                            (And (Interchange3D.Isotropy.Rate s K)\n                              (And (Interchange3D.Together.Pinned.Split K)\n                                (∀ (M : Nat → Nat),\n                                  Filter.Tendsto (fun n => HDiv.hDiv (↑(M n)) (Interchange3D.V n)) Filter.atTop\n                                      (nhds 0) →\n                                    Interchange3D.SmallCycles.Negligible s M)))))))))))","name":"Interchange3D.ranked_paths_and_winding"}]
+sanitize elapsed=0.35 peak_kib=88712 status=0
+Full declaration found. Sanitized page size in bytes
+945388
+2e26e50ea8bc374e20b99d7ce48da278d50556f9c52f50eaa5ecd09426c53b45
+945388 Challenge/index.html
+97191 -verso-docs.json
+63632 katex/fonts/KaTeX_AMS-Regular.ttf
+53580 katex/fonts/KaTeX_Main-Regular.ttf
+51336 katex/fonts/KaTeX_Main-Bold.ttf
+44274 palomar-render.css
+Mathlib in the trusted renderer, original manifest and installed dependency
+fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+rev = "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+Renderer input equals Challenge.lean from the source archive.
+Replaying sanitizer against the extracted archive and the trusted render
+Checked the render project and all 13 pins using 3.11.18
+Sanitized Challenge bytes 945388
+Rendered tree SHA-256 2e26e50ea8bc374e20b99d7ce48da278d50556f9c52f50eaa5ecd09426c53b45
+Identical Challenge HTML and artifact tree digest.
